@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dubai 2026 | Future Reimagined</title>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --bg: #050505;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; cursor: crosshair; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Side Page Numbering */
+        .side-nav {
+            position: fixed;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-item {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.3);
+            text-decoration: none;
+            transition: 0.3s;
+            writing-mode: vertical-rl;
+        }
+
+        .nav-item:hover { color: var(--gold); }
+
+        /* Fixed Branding */
+        .branding {
+            position: fixed;
+            top: 40px;
+            left: 40px;
+            z-index: 1000;
+            font-family: 'Syncopate', sans-serif;
+            letter-spacing: 5px;
+            font-size: 0.9rem;
+        }
+
+        .author-tag {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            z-index: 1000;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.6;
+        }
+
+        /* Section Layout */
+        section {
+            min-height: 100vh;
+            padding: 100px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-num {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 6rem;
+            position: absolute;
+            top: 5%;
+            right: 5%;
+            opacity: 0.05;
+            -webkit-text-stroke: 1px white;
+            color: transparent;
+        }
+
+        /* Hero */
+        .hero {
+            background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(3rem, 15vw, 10rem);
+            font-weight: 700;
+            margin: 0;
+            line-height: 0.9;
+            background: linear-gradient(to bottom, #fff 40%, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        h2 span { color: var(--gold); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .modern-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            transition: 0.5s;
+        }
+
+        .modern-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .modern-card h3 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        /* Data List */
+        .record-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .record-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .record-list span { color: var(--gold); font-weight: bold; }
+
+        /* Visa Application Section */
+        .visa-section {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .visa-section h2 { color: #000000; }
+
+        .visa-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .form-group { display: flex; flex-direction: column; }
+
+        label { font-size: 0.7rem; font-weight: 800; margin-bottom: 10px; text-transform: uppercase; }
+
+        input, select, textarea {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #000;
+            padding: 15px 0;
+            font-family: inherit;
+            font-size: 1rem;
+            color: #000;
+        }
+
+        textarea { grid-column: span 2; height: 100px; }
+
+        .btn-submit {
+            grid-column: span 2;
+            background: #000;
+            color: #fff;
+            padding: 25px;
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            letter-spacing: 3px;
+        }
+
+        .btn-submit:hover { background: var(--gold); color: #000; }
+
+        footer { padding: 60px; text-align: center; font-size: 0.7rem; opacity: 0.5; letter-spacing: 2px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="branding">DXB / GLOBAL GATEWAY</div>
+    <div class="author-tag">AUTHOR: YAHIA HUSSEIN • CLASS 7B</div>
+
+    <nav class="side-nav">
+        <a href="#p1" class="nav-item">01 HOME</a>
+        <a href="#p2" class="nav-item">02 SKYLINE</a>
+        <a href="#p3" class="nav-item">03 RECORDS</a>
+        <a href="#p4" class="nav-item">04 HERITAGE</a>
+        <a href="#p5" class="nav-item">05 FUTURE</a>
+        <a href="#p6" class="nav-item">06 VISA</a>
+    </nav>
+
+    <!-- PAGE 01: HERO -->
+    <section id="p1" class="hero">
+        <span class="page-num">01</span>
+        <h1>DUBAI</h1>
+        <p>THE EPITOME OF MODERN CIVILIZATION</p>
+    </section>
+
+    <!-- PAGE 02: THE SKYLINE -->
+    <section id="p2">
+        <span class="page-num">02</span>
+        <h2>SKYLINE <span>ICONS</span></h2>
+        <div class="grid">
+            <div class="modern-card">
+                <h3>Burj Khalifa</h3>
+                <p>Standing at 828m, it's not just the world's tallest building, but a vertical city. It features 163 floors and the world's highest elevator installation.</p>
+            </div>
+            <div class="modern-card">
+                <h3>Burj Al Arab</h3>
+                <p>The only '7-star' hotel in the world. Its sail-shaped silhouette stands on a man-made island and is decorated with 1,790sqm of 24-carat gold leaf.</p>
+            </div>
+            <div class="modern-card">
+                <h3>Dubai Frame</h3>
+                <p>The world's largest picture frame, offering a view of 'Old Dubai' from one side and 'New Dubai' from the other.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 03: WORLD RECORDS -->
+    <section id="p3">
+        <span class="page-num">03</span>
+        <h2>WORLD <span>RECORDS</span></h2>
+        <div class="grid">
+            <div class="modern-card" style="grid-column: span 2;">
+                <h3>Guinness Achievements</h3>
+                <ul class="record-list">
+                    <li>Longest Driverless Metro Network <span>74.6 KM</span></li>
+                    <li>World's Largest Shopping Mall <span>1.1M SQM</span></li>
+                    <li>World's Largest Natural Flower Garden <span>150M FLOWERS</span></li>
+                    <li>Largest Man-made Island <span>PALM JUMEIRAH</span></li>
+                    <li>World's Deepest Diving Pool <span>60 METERS</span></li>
+                </ul>
+            </div>
+            <div class="modern-card">
+                <h3>Dubai Police Fleet</h3>
+                <p>The fastest police force in the world, utilizing Bugatti Veyrons, Lamborghinis, and Ferraris to ensure city safety with style.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 04: THE HERITAGE -->
+    <section id="p4">
+        <span class="page-num">04</span>
+        <h2>THE <span>ROOTS</span></h2>
+        <div class="grid">
+            <div class="modern-card">
+                <h3>Al Fahidi District</h3>
+                <p>Step back into the 1890s. This district preserves the traditional wind-tower architecture and narrow 'Sikkas' of old Dubai.</p>
+            </div>
+            <div class="modern-card">
+                <h3>The Gold Souk</h3>
+                <p>Home to over 300 retailers, this market holds an estimated 10 tons of gold at any given time. It is a strictly regulated tax-free market.</p>
+            </div>
+            <div class="modern-card">
+                <h3>Abra Ride</h3>
+                <p>Experience the Dubai Creek for just 1 Dirham. These traditional wooden boats have been the city's pulse for centuries.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 05: 2026 VISION -->
+    <section id="p5">
+        <span class="page-num">05</span>
+        <h2>FUTURE <span>TECH</span></h2>
+        <div class="grid">
+            <div class="modern-card" style="border-color: var(--gold);">
+                <h3>Vertiports 2026</h3>
+                <p>By late 2026, Dubai will launch its first commercial Electric Vertical Take-off and Landing (eVTOL) service, connecting DXB airport to Palm Jumeirah.</p>
+            </div>
+            <div class="modern-card">
+                <h3>AI Governance</h3>
+                <p>Dubai's 'Digital Twin' technology uses AI to simulate city life in 3D, helping to optimize traffic, energy, and waste management in real-time.</p>
+            </div>
+            <div class="modern-card">
+                <h3>Hyperloop Integration</h3>
+                <p>Ongoing trials for a high-speed vacuum tube transport system that aims to connect Dubai and Abu Dhabi in under 12 minutes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 06: VISA APPLICATION (LAST STEP) -->
+    <section id="p6" class="visa-section">
+        <span class="page-num" style="opacity: 0.1; -webkit-text-stroke: 1px black;">06</span>
+        <h2>GET YOUR <span>ENTRY</span></h2>
+        <p style="margin-bottom: 20px; font-weight: bold;">OFFICIAL 2026 EXPEDITION FORM</p>
+        
+        <form class="visa-form">
+            <div class="form-group">
+                <label>Passenger Name</label>
+                <input type="text" placeholder="AS PER PASSPORT" required>
+            </div>
+            <div class="form-group">
+                <label>Passport Nationality</label>
+                <input type="text" placeholder="COUNTRY OF ORIGIN" required>
+            </div>
+            <div class="form-group">
+                <label>Contact Email</label>
+                <input type="email" placeholder="OFFICIAL EMAIL" required>
+            </div>
+            <div class="form-group">
+                <label>Stay Duration</label>
+                <select>
+                    <option>7 DAYS - EXPLORER</option>
+                    <option>30 DAYS - BUSINESS</option>
+                    <option>90 DAYS - RESIDENCY</option>
+                </select>
+            </div>
+            <textarea placeholder="DESCRIBE YOUR INTEREST IN THE FUTURE OF DUBAI..."></textarea>
+            <button type="submit" class="btn-submit">VALIDATE & SUBMIT APPLICATION</button>
+        </form>
+    </section>
+
+    <footer>
+        YAHIA HUSSEIN • ICT PROJECT 2026 • UNITED ARAB EMIRATES • DESIGNED FOR THE FUTURE
+    </footer>
+
+</body>
+</html>
